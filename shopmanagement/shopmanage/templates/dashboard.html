@@ -1,0 +1,207 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1 class="mb-4 text-center">WELCOME TO THE DASHBOARD</h1>
+
+    <!-- Statistics Section -->
+    <div class="row mb-4">
+        <div class="col-md-3 mb-3">
+            <div class="card text-center shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Total Customers</h5>
+                    <h3 class="text-primary">{{ total_customers }}</h3>
+                    <a href="{% url 'customer_list' %}" class="btn btn-sm btn-outline-primary">
+                        <i class="fas fa-eye"></i> View All
+                    </a>
+                </div>
+            </div>
+        </div><br>
+        <hr>
+        <div class="col-md-3 mb-3">
+            <div class="card text-center shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Total Products</h5>
+                    <h3 class="text-success">{{ total_products }}</h3>
+                    <a href="{% url 'product_list' %}" class="btn btn-sm btn-outline-success">
+                        <i class="fas fa-eye"></i> View All
+                    </a>
+                </div>
+            </div>
+        </div><br>
+        <hr>
+        <div class="col-md-3 mb-3">
+            <div class="card text-center shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Total Orders</h5>
+                    <h3 class="text-info">{{ total_orders }}</h3>
+                    <a href="{%极速赛车开奖直播记录
+                    <a href="{% url 'order_list' %}" class="btn btn-sm btn-outline-info">
+                        <i class="fas fa-eye"></i> View All
+                    </a>
+                </div>
+            </div>
+        </div><br>
+        <hr>
+        <div class="col-md-3 mb-3">
+            <div class="card text-center shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Total Suppliers</h5>
+                    <h3 class="text-warning">{{ total_suppliers }}</h3>
+                    <a href="{% url 'supplier_list' %}" class="btn btn-sm btn-outline-warning">
+                        <i class="fas fa-eye"></i> View All
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div><br>
+    <hr>
+    <!-- Recent Orders Section -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0"><i class="fas fa-shopping-cart"></i> Recent Orders</h5>
+        </div>
+        <div class="card-body">
+            {% if recent_orders %}
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Order #</th>
+                                <th>Customer</th>
+                                <th>Date</th>
+                                <th class="text-end">Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for order in recent_orders %}
+                            <tr>
+                                <td>{{ order.id }}</td>
+                                <td>{{ order.customer.name }}</td>
+                                <td>{{ order.order_date|date:"M d, Y" }}</td>
+                                <td class="text-end">₹{{ order.total_amount }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p class="text-muted text-center">No recent orders found.</p>
+            {% endif %}
+            <div class="text-center mt-3">
+                <a href="{% url 'order_list' %}" class="btn btn-primary">
+                    <i class="fas fa-list"></i> View All Orders
+                </a>
+            </div>
+        </div>
+    </div><br>
+    <hr>
+    <!-- Low Stock Alert Section -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-warning text-dark">
+            <h5 class="mb-0"><i class="fas fa-exclamation-triangle"></i> Low Stock Alert</h5>
+        </div>
+        <div class="card-body">
+            {% if low_stock_products %}
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Stock</th>
+                                <th class="text-end">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for product in low_stock_products %}
+                            <tr>
+                                <td>{{ product.name }}</td>
+                                <td>
+                                    <span class="badge {% if product.stock < 5 %}bg-danger{% elif product.stock < 10 %}bg-warning{% else %}bg-secondary{% endif %}">
+                                        {{ product.stock }}
+                                    </span>
+                                </td>
+                                <td class="text-end">
+                                    <a href="{% url 'product_update' product.id %}" class="btn btn-sm btn-outline-primary">
+                                        <i class="fas fa-edit"></i> Update
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p class="text-muted text-center">All products have sufficient stock.</p>
+            {% endif %}
+            <div class="text-center mt-3">
+                <a href="{% url 'product_list' %}" class="btn btn-warning">
+                    <i class="fas fa-list"></i> View All Products
+                </a>
+            </div>
+        </div>
+    </div><br>
+    <hr>
+    <!-- Quick Actions Section -->
+    <div class="card shadow-sm">
+        <div class="card-header bg-info text-white">
+            <h5 class="mb-0"><i class="fas fa-bolt"></i> Quick Actions</h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-3 mb-2">
+                    <a href="{% url 'category_create' %}" class="btn btn-outline-primary w-100">
+                        <i class="fas fa-tags"></i> Create Category
+                    </a>
+                </div>
+                <div class="col-md-3 mb-2">
+                    <a href="{% url 'customer_create' %}" class="btn btn-outline-primary w-100">
+                        <i class="fas fa-users"></i> Create Customer
+                    </a>
+                </div>
+                <div class="col-md-3 mb-2">
+                    <a href="{% url 'product_create' %}" class="btn btn-outline-success w-100">
+                        <i class="fas fa-box"></i> Create Product
+                    </a>
+                </div>
+                <div class="col-md-3 mb-2">
+                    <a href="{% url 'order_create' %}" class="btn btn-outline-info w-100">
+                        <i class="fas fa-shopping-cart"></i> Create Order
+                    </a>
+                </div>
+                <div class="col-md-3 mb-2">
+                    <a href="{% url 'invoice_create' %}" class="btn btn-outline-warning w-100">
+                        <i class="fas fa-file-invoice"></i> Create Invoice
+                    </a>
+                </div>
+                <div class="col-md-3 mb-2">
+                    <a href="{% url 'expense_create' %}" class="btn btn-outline-danger w-100">
+                        <i class="fas fa-money-bill"></i> Create Expense
+                    </a>
+                </div>
+                <div class="col-md-3 mb-2">
+                    <a href="{% url 'supplier_create' %}" class="btn btn-outline-secondary w-100">
+                        <i class="fas fa-truck"></i> Create Supplier
+                    </a>
+                </div>
+                <div class="col-md-3 mb-2">
+                    <a href="{% url 'payment_create' %}" class="btn btn-outline-dark w-100">
+                        <i class="fas fa-credit-card"></i> Payment
+                    </a>
+                </div>
+                <div class="col-md-3 mb-2">
+                    <a href="{% url 'invoice_create' %}" class="btn btn-outline-dark w-100">
+                        <i class="fas fa-credit-card"></i> Invoice
+                    </a>
+                </div>
+                <div class="col-md-3 mb-2">
+                    <a href="{% url 'stockhistory_create' %}" class="btn btn-outline-info w-100">
+                        <i class="fas fa-history"></i> Stock History
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

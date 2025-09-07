@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+  <h2 class="mb-4">
+    {% if item %}
+      <i class="fas fa-edit"></i> Edit Item in Order #{{ order.id }}
+    {% else %}
+      <i class="fas fa-plus"></i> Add Item to Order #{{ order.id }}
+    {% endif %}
+  </h2>
+
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        
+        <div class="d-flex gap-2">
+          <button type="submit" class="btn btn-success">
+            <i class="fas {% if item %}fa-save{% else %}fa-check{% endif %}"></i>
+            {% if item %} Update Item {% else %} Add Item {% endif %}
+          </button>
+          <a href="{% url 'orderitem_list' order.id %}" class="btn btn-secondary">
+            <i class="fas fa-times"></i> Cancel
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

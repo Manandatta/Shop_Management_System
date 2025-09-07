@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-4">Orders</h2>
+
+    <!-- Search and Add Section -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <form method="get" class="d-flex gap-2">
+            <input type="text" name="q" value="{{ request.GET.q }}" class="form-control"
+                   placeholder="Search by Order ID or Customer">
+            <button class="btn btn-primary" type="submit">Search</button>
+        </form>
+        <a href="{% url 'order_create' %}" class="btn btn-success">
+            <i class="fas fa-plus"></i> Add Order
+        </a>
+    </div> <br> <br>
+
+    <!-- Order Table -->
+    <div class="card shadow">
+        <div class="card-body p-0">
+            <table class="table table-striped table-hover mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Customer</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Total</th>
+                        <th>Items</th>
+                        <th class="text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for order in orders %}
+                    <tr>
+                        <td>#{{ order.id }}</td>
+                        <td>{{ order.customer.name|default:"Guest" }}</td>
+                        <td>{{ order.order_date|date:"Y-m-d H:i" }}</td>
+                        <td>
+                            <span class="badge 
+                                {% if order.completed %} bg-success 
+                                {% else %} bg-warning {% endif %}">
+                                {% if order.completed %} Completed {% else %} Pending {% endif %}
+                            </span>
+                        </td>
+                        <td>${{ order.total_amount }}</td>
+                        <td>
+                            <ul class="list-unstyled mb-0">
+                                {% for item in order.items.all %}
+                                    <li>{{ item.product.name }} (x{{ item.quantity }})</li>
+                                {% empty %}
+                                    <li class="text-muted">No items</li>
+                                {% endfor %}
+                            </ul>
+                        </td>
+                        <td class="text-center">
+                            <div class="btn-group" role="group">
+                                <a href="{% url 'order_update' order.id %}" class="btn btn-sm btn-warning">
+                                    <i class="fas fa-edit"></i> Edit
+                                </a>
+                                <a href="{% url 'order_delete' order.id %}" class="btn btn-sm btn-danger">
+                                    <i class="fas fa-trash"></i> Delete
+                                </a>
+                                <a href="{% url 'orderitem_list' order.id %}" class="btn btn-sm btn-success">
+                                    <i class="fas fa-list"></i> Items
+                                </a>
+                                <a href="{% url 'invoice_create' %}?order={{ order.id }}" class="btn btn-sm btn-success">
+                                    <i class="fas fa-file-invoice"></i> Invoice
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="7" class="text-center text-muted py-4">
+                            No orders found.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

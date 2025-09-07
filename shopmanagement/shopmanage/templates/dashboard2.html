@@ -1,0 +1,223 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<nav class="sidebar" aria-label="Sidebar navigation">
+  <div class="logo" role="banner" aria-label="G-STORE logo and brand">
+    <div class="logo-circle" aria-hidden="true"></div>
+  </div>
+<ul role="menu" aria-label="Main navigation menu">
+    <li role="menuitem" tabindex="0">
+        <a href="{% url 'category_create' %}">
+            <i class="fas fa-tags"></i> Create Category
+        </a>
+    </li>
+    <li role="menuitem" tabindex="0">
+        <a href="{% url 'customer_create' %}">
+            <i class="fas fa-users"></i> Create Customer
+        </a>
+    </li>
+    <li role="menuitem" tabindex="0">
+        <a href="{% url 'product_create' %}">
+            <i class="fas fa-box"></i> Create Product
+        </a>
+    </li>
+    <li role="menuitem" tabindex="0">
+        <a href="{% url 'order_create' %}">
+            <i class="fas fa-shopping-cart"></i> Create Order
+        </a>
+    </li>
+    <li role="menuitem" tabindex="0">
+        <a href="{% url 'invoice_create' %}">
+            <i class="fas fa-file-invoice"></i> Create Invoice
+        </a>
+    </li>
+    <li role="menuitem" tabindex="0">
+        <a href="{% url 'expense_create' %}">
+            <i class="fas fa-money-bill"></i> Create Expense
+        </a>
+    </li>
+    <li role="menuitem" tabindex="0">
+        <a href="{% url 'supplier_create' %}">
+            <i class="fas fa-truck"></i> Create Supplier
+        </a>
+    </li>
+    <li role="menuitem" tabindex="0">
+        <a href="{% url 'payment_create' %}">
+            <i class="fas fa-credit-card"></i> Payment
+        </a>
+    </li>
+    <li role="menuitem" tabindex="0">
+        <a href="{% url 'stockhistory_create' %}">
+            <i class="fas fa-history"></i> Stock History
+        </a>
+    </li>
+    <li role="menuitem" tabindex="0">
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zm0-8v2h14V7H7z"/></svg>
+      Dashboard
+    </li>
+    <li role="menuitem" tabindex="0" class="has-submenu">
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M6 19h12v-2H6v2zm1-7h10v-2H7v2zm-2-4h14V6H5v2z"/></svg>
+      Masters
+    </li>
+    <li role="menuitem" tabindex="0">
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M21 7v-2h-6v2h6zm0 8v-2h-6v2h6zm-8 4V5H3v12a2 2 0 002 2h8z"/></svg>
+      Products
+    </li>
+    <li role="menuitem" tabindex="0">
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M16 4a4 4 0 014 4v8a4 4 0 01-8 0V8a4 4 0 014-4zm-1 11h2v-2h-2v2z"/></svg>
+      Customers
+    </li>
+    <li role="menuitem" tabindex="0">
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M10 9h4v2h-4zm0 4h4v2h-4zm7-10H7a5 5 0 00-5 5v10a3 3 0 003 3h9a5 5 0 005-5v-13z"/></svg>
+      Suppliers
+    </li>
+    <li role="menuitem" tabindex="0" class="has-submenu">
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 20h16v-2H4v2zm0-6h16v-2H4v2zm0-6h16V6H4v2z"/></svg>
+      Purchase
+    </li>
+    <li role="menuitem" tabindex="0" class="has-submenu">
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6zm0 8h18v-2H3v2z"/></svg>
+      Sale
+    </li>
+    <li role="menuitem" tabindex="0" class="has-submenu">
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4S14.21 4 12 4 8 5.79 8 8s1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+      User Management
+    </li>
+    <li role="menuitem" tabindex="0" class="has-submenu">
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M3 13h2v-2H3v2zm4 0h14v-2H7v2zm0 4h14v-2H7v2zm-4 0h2v-2H3v2z"/></svg>
+      Reports
+    </li>
+  </ul>
+</nav>
+
+<main class="content-wrapper" role="main" aria-label="Dashboard main content area">
+  <h2>Welcome to the Dashboard</h2>
+  <p>Here you can manage your store effectively.</p>
+
+  <section class="dashboard-header" aria-label="Dashboard header and breadcrumbs">
+    <h1>Dashboard</h1>
+    <div class="breadcrumbs" aria-label="breadcrumb">
+      <a href="#">Home</a><span>/</span><span aria-current="page">Dashboard</span>
+    </div>
+  </section>
+
+  <section class="cards" aria-label="Summary statistics cards">
+    <article class="card sales" aria-labelledby="sales-count sales-label">
+      <div>
+        <div id="sales-count" class="count">{{ total_sales }}</div>
+        <div id="sales-label" class="label">Total Sales</div>
+      </div>
+      <div class="icon-background" aria-hidden="true">$</div>
+      <svg class="icon-small" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M9 19h6v-2H9v2zm3-15v7.59l3.29-3.3 1.42 1.42L12 16.41 6.29 10.7l1.42-1.42L11 11.59V4h1z"/></svg>
+    </article>
+    <article class="card purchases" aria-labelledby="purchases-count purchases-label">
+      <div>
+        <div id="purchases-count" class="count">{{ total_purchases }}</div>
+        <div id="purchases-label" class="label">Total Purchases</div>
+      </div>
+      <div class="icon-background" aria-hidden="true">$</div>
+      <svg class="icon-small" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M11 15h2v-2H11v2zm-1-4h4v-2h-4v2zm5 8V6h-2v13h2zm-7-2v-9H7v9h2z"/></svg>
+    </article>
+    <article class="card products" aria-labelledby="products-count products-label">
+      <div>
+        <div id="products-count" class="count">{{ total_products }}</div>
+        <div id="products-label" class="label">Total Products</div>
+      </div>
+      <div class="icon-background" aria-hidden="true">P</div>
+      <svg class="icon-small" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#423209" /><text x="7" y="16" font-size="14" fill="#efbf3a" font-weight="bold">P</text></svg>
+    </article>
+    <article class="card users" aria-labelledby="users-count users-label">
+      <div>
+        <div id="users-count" class="count">{{ total_customers }}</div>
+        <div id="users-label" class="label">Total Customers</div>
+      </div>
+      <div class="icon-background" aria-hidden="true">👤</div>
+      <svg class="icon-small" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" fill="#fff"/></svg>
+    </article>
+  </section>
+
+  {{ chart_labels|json_script:"chartLabels" }}
+  {{ chart_purchase_data|json_script:"chartPurchaseData" }}
+  {{ chart_sales_data|json_script:"chartSalesData" }}
+
+   <section class="chart-container" aria-label="Sales and purchases chart for last 6 months">
+    <h2>
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 14h2v-2H4v2zm0 4h2v-2H4v2zm0-8h2V8H4v2zm3 8h11v-2H7v2zm0-6h11v-2H7v2zm0-4h13V4H7v2z"/></svg>
+      Total Sale/Purchases Amount (Last 6 Months)
+    </h2>
+    <canvas id="salesChart" role="img" aria-label="Bar chart showing purchase and sale amounts for months June to January"></canvas>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Check if chart data exists and is not empty
+    const chartLabels = JSON.parse(document.getElementById('chartLabels').textContent);
+    const chartPurchaseData = JSON.parse(document.getElementById('chartPurchaseData').textContent);
+    const chartSalesData = JSON.parse(document.getElementById('chartSalesData').textContent);
+
+    // Only initialize chart if we have data
+    if (chartLabels && Array.isArray(chartLabels) && chartLabels.length > 0 && 
+        ((chartPurchaseData && Array.isArray(chartPurchaseData) && chartPurchaseData.length > 0) || 
+         (chartSalesData && Array.isArray(chartSalesData) && chartSalesData.length > 0))) {
+      const ctx = document.getElementById('salesChart').getContext('2d');
+      const data = {
+        labels: chartLabels,
+        datasets: [
+          {
+            label: 'Purchase',
+            backgroundColor: 'rgba(204, 51, 51, 0.8)',
+            data: chartPurchaseData,
+          },
+          {
+            label: 'Sale',
+            backgroundColor: 'rgba(60, 143, 60, 0.8)',
+            data: chartSalesData,
+          }
+        ]
+      };
+      const config = {
+        type: 'bar',
+        data: data,
+        options: {
+          responsive: true,
+          scales: {
+            y: {
+              beginAtZero: true,
+              ticks: {
+                stepSize: 100000,
+                callback: function(value) {
+                  return value / 1000 + 'k';
+                }
+              }
+            }
+          },
+          plugins: {
+            legend: {
+              position: 'top',
+            },
+            tooltip: {
+              mode: 'index',
+              intersect: false,
+              callbacks: {
+                label: function(tooltipItem) {
+                  return tooltipItem.dataset.label + ': ' + tooltipItem.raw;
+                }
+              }
+            }
+          },
+          interaction: {
+            mode: 'nearest',
+            axis: 'x',
+            intersect: false
+          }
+        }
+      };
+      new Chart(ctx, config);
+    }
+  });
+</script>
+{% endblock %}
+
+

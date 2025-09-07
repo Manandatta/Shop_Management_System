@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Profile - Shop Management{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="profile-card animate-fadeIn">
+        <div class="profile-header">
+            <div class="profile-avatar">
+                <i class="fas fa-user"></i>
+            </div>
+            <h1>User Profile</h1>
+            <p>Manage your account information</p>
+        </div>
+        
+        <div class="profile-info">
+            <div class="profile-field">
+                <span class="profile-label">First Name:</span>
+                <span class="profile-value">{{ user.first_name }}</span>
+            </div>
+            
+            <div class="profile-field">
+                <span class="profile-label">Last Name:</span>
+                <span class="profile-value">{{ user.last_name }}</span>
+            </div>
+            
+            <div class="profile-field">
+                <span class="profile-label">Email:</span>
+                <span class="profile-value">{{ user.email }}</span>
+            </div>
+            
+            <div class="profile-field">
+                <span class="profile-label">Username:</span>
+                <span class="profile-value">{{ user.username }}</span>
+            </div>
+            
+            <div class="profile-field">
+                <span class="profile-label">Last Login:</span>
+                <span class="profile-value">{{ user.last_login|date:"M d, Y H:i" }}</span>
+            </div>
+            
+            <div class="profile-field">
+                <span class="profile-label">Date Joined:</span>
+                <span class="profile-value">{{ user.date_joined|date:"M d, Y" }}</span>
+            </div>
+        </div>
+        
+        <div class="profile-actions">
+            <a href="{% url 'update_profile' %}" class="btn btn-primary">
+                <i class="fas fa-edit"></i>
+                Edit Profile
+            </a>
+            <a href="{% url 'update_password' %}" class="btn btn-warning">
+                <i class="fas fa-key"></i>
+                Change Password
+            </a>
+            <a href="{% url 'signout' %}" class="btn btn-danger">
+                <i class="fas fa-sign-out-alt"></i>
+                Sign Out
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

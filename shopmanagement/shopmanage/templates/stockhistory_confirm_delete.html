@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Delete Stock History{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+  <h2 class="mb-4 text-danger">
+    <i class="fas fa-exclamation-triangle"></i> Confirm Delete
+  </h2>
+
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <p>
+        Are you sure you want to delete this stock history entry?<br>
+        <strong>Product:</strong> {{ entry.product.name }} <br>
+        <strong>Quantity Changed:</strong> {{ entry.quantity_changed }} <br>
+        <strong>Note:</strong> {{ entry.note|default:"-" }} <br>
+       
+        <strong>Date:</strong> {{ entry.date|date:"Y-m-d H:i" }} <br>
+        <span class="text-danger fw-bold">⚠️ Deleting will NOT revert stock!</span>
+      </p>
+
+      <form method="post" class="d-flex justify-content-center gap-2">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">
+          <i class="fas fa-trash"></i> Yes, Delete
+        </button>
+        <a href="{% url 'stockhistory_list' %}" class="btn btn-secondary">
+          <i class="fas fa-times"></i> Cancel
+        </a>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-4">Deleted Categories History</h2>
+
+    <!-- Search Section -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <form method="get" action="{% url 'category_history' %}" class="d-flex gap-2">
+            <input type="text" name="q" class="form-control" 
+                   placeholder="Search deleted categories..." value="{{ request.GET.q }}">
+            <button type="submit" class="btn btn-primary">Search</button>
+        </form>
+        <a href="{% url 'category_list' %}" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Back to Categories
+        </a>
+    </div>
+
+    <!-- Deleted Categories Table -->
+    <div class="card shadow">
+        <div class="card-body p-0">
+            {% if categories %}
+            <table class="table table-striped table-hover mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>#</th>
+                        <th>Name</th>
+                        <th>Description</th>
+                        <th>Deleted At</th>
+                        <th class="text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for category in categories %}
+                    <tr>
+                        <td>{{ category.id }}</td>
+                        <td>{{ category.name }}</td>
+                        <td>{{ category.description }}</td>
+                        <td>{{ category.deleted_at|date:"M d, Y H:i" }}</td>
+                        <td class="text-center">
+                            <div class="btn-group" role="group">
+                                <a href="{% url 'category_restore' category.id %}" class="btn btn-sm btn-success">
+                                    <i class="fas fa-undo"></i> Restore
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <div class="text-center text-muted py-4">
+                <i class="fas fa-trash-alt fa-3x mb-3"></i>
+                <h5>No deleted categories found</h5>
+                <p>Categories that are deleted will appear here for restoration.</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
